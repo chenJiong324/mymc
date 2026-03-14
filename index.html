@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Voxel Forge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="game-shell">
+      <canvas id="game"></canvas>
+
+      <div id="hud">
+        <div id="status">
+          <div id="status-title">VOXEL FORGE</div>
+          <div id="status-text">正在初始化世界...</div>
+        </div>
+
+        <div id="crosshair" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+
+        <div id="target-health" class="is-hidden" aria-live="polite">
+          <div id="target-health-name">目标名称</div>
+          <div id="target-health-bar">
+            <div id="target-health-fill"></div>
+          </div>
+          <div id="target-health-value">0 / 0</div>
+        </div>
+
+        <div id="toolbar" aria-label="方块工具栏"></div>
+
+        <div id="hint">
+          左键优先攻击生物 / 右键放置 / 中键吸取 / 滚轮切换方块
+        </div>
+      </div>
+
+      <div id="start-panel">
+        <div class="panel-card">
+          <div class="eyebrow">浏览器 3D 体素游戏</div>
+          <h1>Voxel Forge</h1>
+          <p>一个无需构建步骤、在 Chrome 里可直接打开的类 Minecraft 小游戏。</p>
+          <ul>
+            <li><kbd>W A S D</kbd> 移动</li>
+            <li><kbd>Space</kbd> 跳跃</li>
+            <li><kbd>Shift</kbd> 冲刺</li>
+            <li><kbd>R</kbd> 回到出生点</li>
+            <li>世界会自动生成怪兽和宠物</li>
+            <li>点击按钮后进入鼠标锁定视角</li>
+          </ul>
+          <button id="start-button" type="button">点击开始</button>
+          <p class="footnote">
+            如果你是直接双击打开本页，保持联网即可加载 3D 引擎。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
