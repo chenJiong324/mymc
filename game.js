@@ -11,14 +11,19 @@
   const startPanel = document.getElementById("start-panel");
   const startButton = document.getElementById("start-button");
 
-  const WORLD_HALF_X = 16;
-  const WORLD_HALF_Z = 16;
-  const WORLD_MAX_Y = 16;
+  const WORLD_HALF_X = 24;
+  const WORLD_HALF_Z = 24;
+  const WORLD_MAX_Y = 20;
   const REACH = 6;
   const GRAVITY = 24;
   const ENTITY_GRAVITY = 20;
   const JUMP_VELOCITY = 8.4;
   const PLAYER_ATTACK_DAMAGE = 10;
+  const TREE_SPAWN_CHANCE = 0.06;
+  const TREE_MIN_SPACING = 5;
+  const TREE_CLEAR_RADIUS = 6;
+  const TREE_MIN_TRUNK_HEIGHT = 5;
+  const TREE_TRUNK_HEIGHT_VARIATION = 3;
 
   const BLOCKS = {
     1: { name: "草地", color: "#79c266" },
@@ -478,6 +483,9 @@
   }
 
   function growTrees() {
+    const treeBases = [];
+    const minSpacingSq = TREE_MIN_SPACING * TREE_MIN_SPACING;
+
     for (let x = -WORLD_HALF_X + 2; x < WORLD_HALF_X - 2; x += 1) {
       for (let z = -WORLD_HALF_Z + 2; z < WORLD_HALF_Z - 2; z += 1) {
         const height = surfaceHeights.get(worldKey(x, 0, z));
@@ -485,18 +493,31 @@
           continue;
         }
 
-        if (Math.abs(x) < 4 && Math.abs(z) < 4) {
+        if (Math.abs(x) < TREE_CLEAR_RADIUS && Math.abs(z) < TREE_CLEAR_RADIUS) {
           continue;
         }
 
-        if (hash2(x * 1.97, z * 3.11) < 0.9) {
+        if (hash2(x * 1.97, z * 3.11) < 1 - TREE_SPAWN_CHANCE) {
           continue;
         }
 
-        const trunkHeight = 3 + Math.floor(hash2(x * 5.4, z * 1.8) * 3);
+        const tooCloseToTree = treeBases.some(function (treeBase) {
+          const dx = treeBase.x - x;
+          const dz = treeBase.z - z;
+          return dx * dx + dz * dz < minSpacingSq;
+        });
+        if (tooCloseToTree) {
+          continue;
+        }
+
+        const trunkHeight =
+          TREE_MIN_TRUNK_HEIGHT +
+          Math.floor(hash2(x * 5.4, z * 1.8) * TREE_TRUNK_HEIGHT_VARIATION);
         for (let y = 1; y <= trunkHeight; y += 1) {
           setBlock(x, height + y, z, 5);
         }
+
+        treeBases.push({ x, z });
 
         const top = height + trunkHeight;
         for (let ox = -2; ox <= 2; ox += 1) {
